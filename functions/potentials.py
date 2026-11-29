@@ -18,3 +18,9 @@ def anharmonic(m_tilde, omega_tilde, lam):
         # quartic = lam * (x**4) * delta_tau**4  # taken from westbroek
         return quadratic + quartic
     return V
+
+def double_well(delta_tau, lam, f2):
+    def V(x):
+        x_phys = delta_tau * x
+        return delta_tau * lam * (x_phys**2 - f2)**2
+    return V
