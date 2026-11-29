@@ -2,7 +2,7 @@
 
 from .local_action import local_action
 from .metropolis_sweep import metropolis_sweep
-from .potentials import harmonic, anharmonic
+from .potentials import harmonic, anharmonic, double_well
 from .naive_error import naive_error
 from .integrated_auto_correlation import integrated_auto_correlation
 from .correlation import correlation
