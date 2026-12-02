@@ -4,12 +4,30 @@ from .local_action import local_action
 
 
 def metropolis_sweep(path, h, m_tilde, potential):
-    """One Metropolis sweep over the lattice.
+    """Perform one Metropolis sweep over the time lattice.
 
-    path      : array of x values on the time lattice (updated in place)
-    h         : maximum step size for proposed moves
-    m_tilde   : dimensionless mass
-    potential : function V(x), e.g. functions.potentials.harmonic(m_tilde, omega_tilde)
+    N_tau updates are made. Each one picks a random site (sites can be picked
+    more than once per sweep), proposes x_new = x_old + u with u uniform in
+    [-h, h], and accepts with probability min(1, exp(-Delta S)), where
+    Delta S comes from `local_action`.
+
+    Parameters
+    ----------
+    path : ndarray, shape (N_tau,)
+        Path on the time lattice. Updated in place.
+    h : float
+        Maximum proposal step size. Tune it to give a sensible acceptance rate.
+    m_tilde : float
+        Dimensionless mass.
+    potential : callable
+        V(x), e.g. `functions.potentials.harmonic(m_tilde, omega_tilde)`.
+
+    Returns
+    -------
+    path : ndarray, shape (N_tau,)
+        The updated path (the same array that was passed in).
+    acc_rate : float
+        Fraction of proposals accepted during this sweep.
     """
 
     #for every lattice site:
