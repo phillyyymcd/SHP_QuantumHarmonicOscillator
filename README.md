@@ -1,1 +1,0 @@
-# SHP_QuantumHarmonicOscillator

@@ -9,4 +9,3 @@ from .correlation import correlation
 from .jackknife import jackknife
 from .energy_gap import energy_gap
 from .gap_statistic import gap_statistic
-from .fit_continuum import fit_continuum
